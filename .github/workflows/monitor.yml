@@ -1,0 +1,36 @@
+name: DealScout price monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 0,12 * * *"
+
+concurrency:
+  group: dealscout-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      APP_ENV: production
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DATABASE_SCHEMA: ${{ vars.DATABASE_SCHEMA || 'dealscout' }}
+      DATABASE_AUTO_INIT: ${{ vars.DATABASE_AUTO_INIT || 'false' }}
+      MONITORING_ENABLED: ${{ vars.MONITORING_ENABLED || 'false' }}
+      AUTHORIZED_FEED_NAMES: ${{ vars.AUTHORIZED_FEED_NAMES }}
+      AUTHORIZED_FEEDS_JSON: ${{ secrets.AUTHORIZED_FEEDS_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m dealscout.monitor
