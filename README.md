@@ -78,7 +78,7 @@ An Amazon URL is stored as metadata only. It never enables scraping.
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Latest Phase 4 result: **40 passed, 1 skipped in 6.39 seconds**. The skipped test requires both `DEALSCOUT_ALLOW_POSTGRES_TESTS=true` and a separately enabled `DEALSCOUT_TEST_POSTGRES_URL`; ordinary `pytest` never reads the configured cloud `DATABASE_URL`. The opt-in test was previously run against the authorized Supabase PostgreSQL connection and passed independently (**1 passed in 3.50 seconds**). Provider-failure, retry, cache and quota paths remain mocked, while a genuine Gemini generation and UI cache hit were verified earlier without spending additional quota during deployment preparation.
+Latest Phase 4 result: **40 passed, 1 skipped in 4.96 seconds**. The skipped test requires both `DEALSCOUT_ALLOW_POSTGRES_TESTS=true` and a separately enabled `DEALSCOUT_TEST_POSTGRES_URL`; ordinary `pytest` never reads the configured cloud `DATABASE_URL`. The opt-in test was previously run against the authorized Supabase PostgreSQL connection and passed independently (**1 passed in 3.50 seconds**). Provider-failure, retry, cache and quota paths remain mocked, while a genuine Gemini generation and UI cache hit were verified earlier without spending additional quota during deployment preparation.
 
 For a configured PostgreSQL database:
 

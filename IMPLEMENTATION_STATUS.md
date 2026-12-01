@@ -17,6 +17,7 @@ At Phase 3 completion, no repository had been published, no Streamlit app or Git
 - Streamlit Secrets are supported through `st.secrets`; an ignored local `.streamlit/secrets.toml` was generated and parsed successfully with 16 settings. It uses production mode, Supabase PostgreSQL, Gemini `gemini-3.1-flash-lite`, the existing safety budget/cache behavior, `DATABASE_AUTO_INIT=false`, and `MONITORING_ENABLED=false`.
 - Production/cloud mode now refuses SQLite, preventing an omitted cloud database setting from silently creating ephemeral storage.
 - The monitoring workflow retains manual and twice-daily triggers, Ubuntu, Python 3.13, read-only repository permission, concurrency protection and a ten-minute timeout. It now passes the private schema explicitly, defaults auto-initialization and monitoring off, and disables checkout credential persistence. No Gemini secret is injected.
+- The reviewed 41-file tree was committed and pushed normally to private `main` at `https://github.com/VishvatejR/DealScout-AI`; the initial source publication commit was `b5241fa`. No force-push or visibility change occurred.
 - No Streamlit deployment or scheduled monitoring execution has been claimed.
 
 ## PostgreSQL verification
@@ -108,7 +109,7 @@ Ordinary complete suite:
 
 ```text
 ................................s.....                                   [100%]
-40 passed, 1 skipped in 6.39s
+40 passed, 1 skipped in 4.96s
 ```
 
 The one ordinary skip is intentional because live PostgreSQL tests require opt-in environment variables. The opt-in test was then executed against the authorized Supabase connection in a generated `dealscout_test_*` schema and dropped only that isolated schema:
